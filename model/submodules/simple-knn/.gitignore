@@ -1,0 +1,4 @@
+# Build and distribution directories
+build/
+dist/
+simple_knn.egg-info/

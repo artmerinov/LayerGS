@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+.ipynb_checkpoints/
+
+# Environments
+.venv/
+.cuda-12.1/
+.env
+
+# Data, outputs, logs
+data/
+output/
+logs/**/*.out
+
+# TIGRE (downloaded by create_env_add_tigre.batch)
+TIGRE-3.0/
+v3.0.zip
+
+# CUDA extension builds
+build/
+dist/
+*.so
+
+# Raw / large artifacts
+*.raw
+*.npy
+*.pickle
+*.tif
+*.pth
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,60 @@
+#!/bin/bash
+#SBATCH --job-name=create_env
+#SBATCH --account=holo-assist
+#SBATCH --partition=gpu-pre
+#SBATCH --constraint=gpu141g
+#SBATCH --gres=gpu:1
+#SBATCH --ntasks=8
+#SBATCH --mem=64G
+#SBATCH --time=00-01:00:00
+#SBATCH --output=/data/users/amerinov/projects/LayerGS/logs/slurm/create_env/%x_%j.out
+
+# Load modules (GCC 12.3, Python 3.10.8, CUDA 12.1)
+source /opt/share/modules/init/bash
+module use /opt/share/modulefiles/compilers
+module load gcc/12.3.0-gcc-12.1.0-x86_64
+module load python/3.10.8-gcc-12.1.0-linux-ubuntu22.04-zen2
+module load cuda/12.1
+
+PROJECT_ROOT_DIR="/data/users/amerinov/projects/LayerGS"
+VENV_DIR="$PROJECT_ROOT_DIR/.venv"
+
+# CUDA paths (taken from the loaded CUDA 12.1 module)
+export CUDA_HOME=$(dirname $(dirname $(which nvcc)))
+# Our cluster's CUDA module has no top-level include/ (only targets/x86_64-linux/include),
+# which TIGRE's setup.py requires. Build a CUDA_HOME of symlinks with include/ added.
+if [ ! -d "$CUDA_HOME/include" ]; then
+    CUDA_SHIM="$PROJECT_ROOT_DIR/.cuda-12.1"
+    mkdir -p "$CUDA_SHIM"
+    for entry in "$CUDA_HOME"/*; do ln -sfn "$entry" "$CUDA_SHIM/"; done
+    ln -sfn "$CUDA_HOME/targets/x86_64-linux/include" "$CUDA_SHIM/include"
+    export CUDA_HOME="$CUDA_SHIM"
+fi
+export PATH=$CUDA_HOME/bin:$PATH
+export LD_LIBRARY_PATH=$CUDA_HOME/lib64:$LD_LIBRARY_PATH
+cd "$PROJECT_ROOT_DIR"
+set -e
+
+# Create the virtual environment
+python -m venv "$VENV_DIR"
+source "$VENV_DIR/bin/activate"
+
+pip install pip==25.2
+
+pip install --no-cache-dir \
+    numpy==1.26.4 \
+    wheel==0.45.1 \
+    tqdm==4.67.1 \
+    matplotlib==3.9.3 \
+    pyyaml==6.0.2 \
+    Cython==0.29.36 \
+    gdown==5.2.0 \
+    scikit-image==0.25.2 \
+    scipy==1.15.3
+
+# opencv (only for real-data generation). --no-deps keeps numpy at 1.26.4
+pip install --no-cache-dir --no-deps opencv-python==4.12.0.88
+
+pip install --no-cache-dir torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cu121
+
+echo "DONE"
