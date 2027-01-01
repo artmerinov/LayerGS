@@ -1,6 +1,6 @@
 # Layer-Based Gaussian Splatting with 3D Error Guidance for Sparse-View CT Reconstruction
 
-Implementation for the paper "Layer-Based Gaussian Splatting with 3D Error Guidance for Sparse-View CT Reconstruction". This work presents a progressive framework for sparse-view CT reconstruction that iteratively adds new layers of Gaussians to correct volumetric errors. The process is guided by a 3D error map, back-projected from 2D residuals, which allocates model capacity where it is needed.
+Implementation for the paper ["Layer-Based Gaussian Splatting with 3D Error Guidance for Sparse-View CT Reconstruction"](https://openaccess.thecvf.com/content/WACV2027/html/Merinov_Layer-Based_Gaussian_Splatting_with_3D_Error_Guidance_for_Sparse-View_CT_WACV_2027_paper.html) (WACV 2027). This work presents a progressive framework for sparse-view CT reconstruction that iteratively adds new layers of Gaussians to correct volumetric errors. The process is guided by a 3D error map, back-projected from 2D residuals, which allocates model capacity where it is needed.
 
 ## Requirements
 
@@ -37,11 +37,13 @@ sbatch train_category.batch
 ## Citation
 
 ```
-@inproceedings{merinov2027layergs,
-  title     = {Layer-Based Gaussian Splatting with 3D Error Guidance for Sparse-View CT Reconstruction},
-  author    = {Merinov, Artem and Li, Xia and Torcinovich, Alessandro and Lanz, Oswald},
-  booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
-  year      = {2027}
+@InProceedings{Merinov_2027_WACV,
+    author    = {Merinov, Artem and Li, Xia and Torcinovich, Alessandro and Lanz, Oswald},
+    title     = {Layer-Based {Gaussian} Splatting with {3D} Error Guidance for Sparse-View {CT} Reconstruction},
+    booktitle = {Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+    month     = {January},
+    year      = {2027},
+    pages     = {7591-7600}
 }
 ```
 
